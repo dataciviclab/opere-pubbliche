@@ -1,19 +1,18 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repo": "opere-pubbliche",
   "source_repo": "dataciviclab/opere-pubbliche",
-  "updated_at": "2026-11-16",
+  "updated_at": "2026-12-02",
+  "gcs": {
+    "clean": "year",
+    "prefix": "opere_pubbliche/"
+  },
   "datasets": [
     {
       "slug": "op_cup_lab",
       "name": "Op Cup Lab",
       "description": "Compose CUP-level: anagrafe OpenCUP + localizzazione + fonti + Lab (PNRR, ANAC, OpenCoesione). 1 riga per CUP con tutti gli attributi.",
-      "source": "",
       "source_id": "dataciviclab_composite",
-      "period": {
-        "start": 2026,
-        "end": 2026
-      },
       "tags": [
         "opere",
         "opencup",
@@ -22,395 +21,336 @@
         "intelligence"
       ],
       "category": "appalti",
+      "period": {
+        "start": 2026,
+        "end": 2026
+      },
+      "partitions": {
+        "2026": 12165720
+      },
       "columns": [
         {
           "name": "cup",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "cup_code"
         },
         {
           "name": "anno_decisione",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "stato_progetto",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "costo_progetto",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "costo_mld",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "finanziamento_progetto",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "soggetto_titolare",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "settore_intervento",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "descrizione_intervento",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "flag_chiuso",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "flag_sub_progetto",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "regione",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "region_code"
         },
         {
           "name": "provincia",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "province_code"
         },
         {
           "name": "comune",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "municipality_name"
         },
         {
           "name": "n_fonti",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "ha_fonte_statale",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "ha_fonte_ue",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "ha_fonte_regionale",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "ha_fonte_privata",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "pnrr_missione",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "programma_code"
         },
         {
           "name": "pnrr_stato_avanzamento",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "pnrr_fin_pnrr",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "pnrr_fin_totale",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "pnrr_n_gare",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "pnrr_importo_aggiudicato",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "pag_pagato_pnrr",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "pag_pagato_totale",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_n_cig",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_n_gare",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_importo_aggiudicato",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_n_sal",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_importo_sal",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_importo_base",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_importo_consuntivo",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_importo_base_appaiata",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_importo_consuntivo_appaiato",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_n_cig_con_base",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_n_cig_con_consuntivo",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_n_cig_appaiati",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_n_cig_base_sospetta",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_n_cig_consuntivo_zero",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_n_cig_base_grande",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_base_sospetta",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "anac_scostamento_pct",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_n_varianti_qe",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "anac_data_ultima_agg",
           "type": "DATE",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "anac_sal_in_ritardo",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "flag_ombrello",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "coe_n_progetti",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "coe_finanz_tot_pubblico",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "silos_denominazione",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "silos_sistema",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "silos_stato",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "silos_macro_stato",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "silos_costi_mln",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "silos_disponibilita_mln",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "silos_gap_mln",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "area",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "con_almeno_una_fonte_lab",
           "type": "BOOLEAN",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "n_fonti_lab",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/opere_pubbliche/op_cup_lab/2026/op_cup_lab_2026_clean.parquet",
-        "multi_file": false
-      },
-      "stage": "incubating",
       "mart_refs": [
         "op_cup_lab__mart_territorio",
         "op_cup_lab__mart_fonti",
         "op_cup_lab__mart_costi"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-02T14:44:50.939651+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "opencup_fonti",
       "name": "Opencup Fonti",
       "description": "Fonti di copertura finanziaria dei CUP — statale, regionale, UE, privata.",
-      "source": "",
       "source_id": "opencup",
-      "period": {
-        "start": 1990,
-        "end": 2026
-      },
       "tags": [
         "opere",
         "opencup",
@@ -418,47 +358,45 @@
         "support"
       ],
       "category": "support",
+      "period": {
+        "start": 1990,
+        "end": 2026
+      },
+      "partitions": {
+        "2026": 23189809
+      },
       "columns": [
         {
           "name": "cup",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "cup_code"
         },
         {
           "name": "codice_copertura",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "copertura_finanziaria",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/opere_pubbliche/opencup_fonti/2026/opencup_fonti_2026_clean.parquet",
-        "multi_file": false
-      },
-      "stage": "incubating",
       "mart_refs": [
         "opencup_fonti__mart_fonti"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-02T14:01:51.744114+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "opencup_localizzazione",
       "name": "Opencup Localizzazione",
       "description": "Localizzazione territoriale dei CUP — regione, provincia, comune.",
-      "source": "",
       "source_id": "opencup",
-      "period": {
-        "start": 1990,
-        "end": 2026
-      },
       "tags": [
         "opere",
         "opencup",
@@ -467,97 +405,88 @@
         "support"
       ],
       "category": "support",
+      "period": {
+        "start": 1990,
+        "end": 2026
+      },
+      "partitions": {
+        "2026": 13836398
+      },
       "columns": [
         {
           "name": "cup",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "cup_code"
         },
         {
           "name": "codice_stato",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "stato",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "country_code"
         },
         {
           "name": "codice_regione",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "region_code"
         },
         {
           "name": "regione",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "region_code"
         },
         {
           "name": "codice_provincia",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "province_code"
         },
         {
           "name": "sigla_provincia",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "province_code"
         },
         {
           "name": "provincia",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "province_code"
         },
         {
           "name": "codice_comune",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "municipality_code"
         },
         {
           "name": "comune",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "municipality_name"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/opere_pubbliche/opencup_localizzazione/2026/opencup_localizzazione_2026_clean.parquet",
-        "multi_file": false
-      },
-      "stage": "incubating",
       "mart_refs": [
         "opencup_localizzazione__mart_localizzazione"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-02T14:04:29.762598+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "opencup_progetti",
       "name": "Opencup Progetti",
       "description": "Anagrafica OpenCUP — tutti i progetti di investimento pubblico italiano (1990-oggi).",
-      "source": "",
       "source_id": "opencup",
-      "period": {
-        "start": 1990,
-        "end": 2026
-      },
       "tags": [
         "opere",
         "opencup",
@@ -565,133 +494,117 @@
         "investimenti-pubblici"
       ],
       "category": "appalti",
+      "period": {
+        "start": 1990,
+        "end": 2026
+      },
+      "partitions": {
+        "2026": 12165720
+      },
       "columns": [
         {
           "name": "cup",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "cup_code"
         },
         {
           "name": "anno_decisione",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "stato_progetto",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "costo_progetto",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "finanziamento_progetto",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "soggetto_titolare",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "piva_soggetto_titolare",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "fiscal_code"
         },
         {
           "name": "natura_intervento",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "tipologia_intervento",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "settore_intervento",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "categoria_intervento",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "codice_settore",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "codice_categoria",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "descrizione_intervento",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "codice_locale_progetto",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "data_generazione_cup",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "cup_master",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/opere_pubbliche/opencup_progetti/2026/opencup_progetti_2026_clean.parquet",
-        "multi_file": false
-      },
-      "stage": "incubating",
       "mart_refs": [
         "opencup_progetti__mart_progetti",
         "opencup_progetti__mart_opencup"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-02T14:08:30.094225+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "opencup_soggetti",
       "name": "Opencup Soggetti",
       "description": "Anagrafiche soggetti titolari e richiedenti dei CUP.",
-      "source": "",
       "source_id": "opencup",
-      "period": {
-        "start": 1990,
-        "end": 2026
-      },
       "tags": [
         "opere",
         "opencup",
@@ -699,90 +612,81 @@
         "support"
       ],
       "category": "support",
+      "period": {
+        "start": 1990,
+        "end": 2026
+      },
+      "partitions": {
+        "2026": 54861
+      },
       "columns": [
         {
           "name": "soggetto_titolare",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "piva_codfiscale_sog_titolare",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "fiscal_code"
         },
         {
           "name": "indirizzo_sog_titolare",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "comune_soggetto_titolare",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "codice_comune_sogg_titolare",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "municipality_code"
         },
         {
           "name": "codice_categoria_soggetto",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "categoria_soggetto",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "codice_area_soggetto",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "area_soggetto",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "soggetto_richiedente",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/opere_pubbliche/opencup_soggetti/2026/opencup_soggetti_2026_clean.parquet",
-        "multi_file": false
-      },
-      "stage": "incubating",
       "mart_refs": [
         "opencup_soggetti__mart_soggetti"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-02T14:08:25.240940+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "silos_infrastrutture",
       "name": "Silos Infrastrutture",
       "description": "Grandi opere pubbliche monitorate da SILOS — costi, stato attuazione, fabbisogno.",
-      "source": "",
       "source_id": "dati_camera",
-      "period": {
-        "start": 2004,
-        "end": 2024
-      },
       "tags": [
         "opere",
         "silos",
@@ -790,109 +694,100 @@
         "grande-opere"
       ],
       "category": "appalti",
+      "period": {
+        "start": 2004,
+        "end": 2024
+      },
+      "partitions": {
+        "2024": 3527
+      },
       "columns": [
         {
           "name": "anno",
           "type": "INTEGER",
           "role": "dimension",
-          "description": "",
           "semantic_type": "year"
         },
         {
           "name": "link_scheda",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "progressivo",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "livello",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "flag_commissariato_pnrr",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "sistema_infrastrutturale",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "cup",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "",
           "semantic_type": "cup_code"
         },
         {
           "name": "denominazione",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "soggetto_competente",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "luogo_lavori",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "stato_attuazione",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "anno_ultimazione_previsto",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "costi_mln_euro",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "disponibilita_mln_euro",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "fabbisogno_mln_euro",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/opere_pubbliche/silos_infrastrutture/2024/silos_infrastrutture_2024_clean.parquet",
-        "multi_file": false
-      },
-      "stage": "incubating",
       "mart_refs": [
         "silos_infrastrutture__mart_silos"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-02T14:44:48.913188+00:00",
+        "year": 2024,
+        "status": "SUCCESS"
+      }
     }
   ],
   "marts": [
@@ -900,561 +795,72 @@
       "slug": "op_cup_lab__mart_costi",
       "dataset": "op_cup_lab",
       "table": "mart_costi",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/op_cup_lab/2026/mart_costi.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026
     },
     {
       "slug": "op_cup_lab__mart_fonti",
       "dataset": "op_cup_lab",
       "table": "mart_fonti",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/op_cup_lab/2026/mart_fonti.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026
     },
     {
       "slug": "op_cup_lab__mart_territorio",
       "dataset": "op_cup_lab",
       "table": "mart_territorio",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/op_cup_lab/2026/mart_territorio.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026
     },
     {
       "slug": "opencup_fonti__mart_fonti",
       "dataset": "opencup_fonti",
       "table": "mart_fonti",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_fonti/2026/mart_fonti.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026
     },
     {
       "slug": "opencup_localizzazione__mart_localizzazione",
       "dataset": "opencup_localizzazione",
       "table": "mart_localizzazione",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_localizzazione/2026/mart_localizzazione.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026
     },
     {
       "slug": "opencup_progetti__mart_opencup",
       "dataset": "opencup_progetti",
       "table": "mart_opencup",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_progetti/2026/mart_opencup.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "cup"
+      ]
     },
     {
       "slug": "opencup_progetti__mart_progetti",
       "dataset": "opencup_progetti",
       "table": "mart_progetti",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_progetti/2026/mart_progetti.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "cup"
+      ]
     },
     {
       "slug": "opencup_soggetti__mart_soggetti",
       "dataset": "opencup_soggetti",
       "table": "mart_soggetti",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/opencup_soggetti/2026/mart_soggetti.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2026
     },
     {
       "slug": "silos_infrastrutture__mart_silos",
       "dataset": "silos_infrastrutture",
       "table": "mart_silos",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/opere_pubbliche/silos_infrastrutture/2024/mart_silos.parquet",
-        "multi_file": false
-      }
+      "layout": "year",
+      "year": 2024
     }
   ],
-  "signals": [
-    {
-      "id": "compose:op_cup_lab",
-      "source_id": "dataciviclab_composite",
-      "status": "ok",
-      "label": "op_cup_lab",
-      "detail": "anno 2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261116T184308Z_a1c25437",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "clean": 12124230,
-          "mart": 6105
-        },
-        "output_bytes": {
-          "raw": 521330891,
-          "clean": 468324848,
-          "mart": 130887
-        },
-        "started_at": "2026-11-16T18:43:08.286552+00:00",
-        "finished_at": "2026-11-16T18:46:08.253402+00:00",
-        "duration_seconds": 179.967
-      }
-    },
-    {
-      "id": "opencup_progetti",
-      "source_id": "opencup",
-      "status": "ok",
-      "label": "opencup_progetti",
-      "detail": "anno 2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261116T175128Z_545a85f2",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 95,
-          "mart": 100
-        },
-        "output_rows": {
-          "clean": 12124230,
-          "mart": 24248460
-        },
-        "output_bytes": {
-          "raw": 1475771159,
-          "clean": 518061420,
-          "mart": 1118394887
-        },
-        "started_at": "2026-11-16T17:51:28.639627+00:00",
-        "finished_at": "2026-11-16T18:43:05.251582+00:00",
-        "duration_seconds": 3096.612
-      }
-    },
-    {
-      "id": "silos_infrastrutture",
-      "source_id": "dati_camera",
-      "status": "ok",
-      "label": "silos_infrastrutture",
-      "detail": "anno 2024 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261116T184305Z_46272533",
-        "year": 2024,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "raw": 3527,
-          "clean": 3527,
-          "mart": 3527
-        },
-        "output_bytes": {
-          "raw": 758647,
-          "clean": 150267,
-          "mart": 163257
-        },
-        "started_at": "2026-11-16T18:43:05.783750+00:00",
-        "finished_at": "2026-11-16T18:43:07.803902+00:00",
-        "duration_seconds": 2.02
-      }
-    },
-    {
-      "id": "opencup_fonti",
-      "source_id": "opencup",
-      "status": "ok",
-      "label": "opencup_fonti",
-      "detail": "anno 2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261116T174205Z_012450d6",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "raw": 23124795,
-          "clean": 23124795,
-          "mart": 23124795
-        },
-        "output_bytes": {
-          "raw": 831669510,
-          "clean": 152682500,
-          "mart": 145688888
-        },
-        "started_at": "2026-11-16T17:42:05.717966+00:00",
-        "finished_at": "2026-11-16T17:45:43.771099+00:00",
-        "duration_seconds": 218.053
-      }
-    },
-    {
-      "id": "opencup_localizzazione",
-      "source_id": "opencup",
-      "status": "ok",
-      "label": "opencup_localizzazione",
-      "detail": "anno 2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261116T174545Z_4161fd00",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 95,
-          "mart": 100
-        },
-        "output_rows": {
-          "raw": 13791246,
-          "clean": 13791246,
-          "mart": 13791246
-        },
-        "output_bytes": {
-          "raw": 1448804453,
-          "clean": 193386786,
-          "mart": 160533902
-        },
-        "started_at": "2026-11-16T17:45:45.179650+00:00",
-        "finished_at": "2026-11-16T17:51:20.259895+00:00",
-        "duration_seconds": 335.08
-      }
-    },
-    {
-      "id": "opencup_soggetti",
-      "source_id": "opencup",
-      "status": "ok",
-      "label": "opencup_soggetti",
-      "detail": "anno 2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261116T175121Z_b53db867",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 95,
-          "mart": 100
-        },
-        "output_rows": {
-          "raw": 54805,
-          "clean": 54805,
-          "mart": 54805
-        },
-        "output_bytes": {
-          "raw": 17234612,
-          "clean": 2375193,
-          "mart": 2375193
-        },
-        "started_at": "2026-11-16T17:51:21.544724+00:00",
-        "finished_at": "2026-11-16T17:51:28.181602+00:00",
-        "duration_seconds": 6.637
-      }
-    }
-  ],
-  "codelists": [],
-  "entities": {
-    "entities": {
-      "Comune": {
-        "entity": "Comune",
-        "label": "Comune (ISTAT)",
-        "datasets": [
-          {
-            "slug": "op_cup_lab",
-            "name": "Op Cup Lab",
-            "column": "comune",
-            "semantic_type": "municipality_name"
-          },
-          {
-            "slug": "opencup_localizzazione",
-            "name": "Opencup Localizzazione",
-            "column": "codice_comune",
-            "semantic_type": "municipality_code"
-          },
-          {
-            "slug": "opencup_localizzazione",
-            "name": "Opencup Localizzazione",
-            "column": "comune",
-            "semantic_type": "municipality_name"
-          },
-          {
-            "slug": "opencup_soggetti",
-            "name": "Opencup Soggetti",
-            "column": "codice_comune_sogg_titolare",
-            "semantic_type": "municipality_code"
-          }
-        ],
-        "types": {
-          "municipality_name": 2,
-          "municipality_code": 2
-        }
-      },
-      "Ente (o Impresa)": {
-        "entity": "Ente (o Impresa)",
-        "label": "Ente (o Impresa)",
-        "datasets": [
-          {
-            "slug": "opencup_progetti",
-            "name": "Opencup Progetti",
-            "column": "piva_soggetto_titolare",
-            "semantic_type": "fiscal_code"
-          },
-          {
-            "slug": "opencup_soggetti",
-            "name": "Opencup Soggetti",
-            "column": "piva_codfiscale_sog_titolare",
-            "semantic_type": "fiscal_code"
-          }
-        ],
-        "types": {
-          "fiscal_code": 2
-        }
-      },
-      "Nazione": {
-        "entity": "Nazione",
-        "label": "Nazione",
-        "datasets": [
-          {
-            "slug": "opencup_localizzazione",
-            "name": "Opencup Localizzazione",
-            "column": "stato",
-            "semantic_type": "country_code"
-          }
-        ],
-        "types": {
-          "country_code": 1
-        }
-      },
-      "Progetto": {
-        "entity": "Progetto",
-        "label": "Progetto",
-        "datasets": [
-          {
-            "slug": "op_cup_lab",
-            "name": "Op Cup Lab",
-            "column": "cup",
-            "semantic_type": "cup_code"
-          },
-          {
-            "slug": "opencup_fonti",
-            "name": "Opencup Fonti",
-            "column": "cup",
-            "semantic_type": "cup_code"
-          },
-          {
-            "slug": "opencup_localizzazione",
-            "name": "Opencup Localizzazione",
-            "column": "cup",
-            "semantic_type": "cup_code"
-          },
-          {
-            "slug": "opencup_progetti",
-            "name": "Opencup Progetti",
-            "column": "cup",
-            "semantic_type": "cup_code"
-          },
-          {
-            "slug": "silos_infrastrutture",
-            "name": "Silos Infrastrutture",
-            "column": "cup",
-            "semantic_type": "cup_code"
-          }
-        ],
-        "types": {
-          "cup_code": 5
-        }
-      },
-      "Programma": {
-        "entity": "Programma",
-        "label": "Programma",
-        "datasets": [
-          {
-            "slug": "op_cup_lab",
-            "name": "Op Cup Lab",
-            "column": "pnrr_missione",
-            "semantic_type": "programma_code"
-          }
-        ],
-        "types": {
-          "programma_code": 1
-        }
-      },
-      "Provincia": {
-        "entity": "Provincia",
-        "label": "Provincia",
-        "datasets": [
-          {
-            "slug": "op_cup_lab",
-            "name": "Op Cup Lab",
-            "column": "provincia",
-            "semantic_type": "province_code"
-          },
-          {
-            "slug": "opencup_localizzazione",
-            "name": "Opencup Localizzazione",
-            "column": "codice_provincia",
-            "semantic_type": "province_code"
-          },
-          {
-            "slug": "opencup_localizzazione",
-            "name": "Opencup Localizzazione",
-            "column": "sigla_provincia",
-            "semantic_type": "province_code"
-          },
-          {
-            "slug": "opencup_localizzazione",
-            "name": "Opencup Localizzazione",
-            "column": "provincia",
-            "semantic_type": "province_code"
-          }
-        ],
-        "types": {
-          "province_code": 4
-        }
-      },
-      "Regione": {
-        "entity": "Regione",
-        "label": "Regione",
-        "datasets": [
-          {
-            "slug": "op_cup_lab",
-            "name": "Op Cup Lab",
-            "column": "regione",
-            "semantic_type": "region_code"
-          },
-          {
-            "slug": "opencup_localizzazione",
-            "name": "Opencup Localizzazione",
-            "column": "codice_regione",
-            "semantic_type": "region_code"
-          },
-          {
-            "slug": "opencup_localizzazione",
-            "name": "Opencup Localizzazione",
-            "column": "regione",
-            "semantic_type": "region_code"
-          }
-        ],
-        "types": {
-          "region_code": 3
-        }
-      },
-      "Tempo": {
-        "entity": "Tempo",
-        "label": "Tempo / data",
-        "datasets": [
-          {
-            "slug": "silos_infrastrutture",
-            "name": "Silos Infrastrutture",
-            "column": "anno",
-            "semantic_type": "year"
-          }
-        ],
-        "types": {
-          "year": 1
-        }
-      }
-    },
-    "bridges": [
-      {
-        "from": {
-          "entity": "Progetto",
-          "dataset": "op_cup_lab",
-          "via": "cup_code"
-        },
-        "to": {
-          "entity": "Comune",
-          "bridge": "anac_cup",
-          "on": "cup",
-          "semantic_type": "municipality_code"
-        }
-      },
-      {
-        "from": {
-          "entity": "Programma",
-          "dataset": "op_cup_lab",
-          "via": "programma_code"
-        },
-        "to": {
-          "entity": "Progetto",
-          "bridge": "opencoesione_progetti_esteso",
-          "on": "CUP",
-          "semantic_type": "cup_code"
-        }
-      },
-      {
-        "from": {
-          "entity": "Progetto",
-          "dataset": "opencup_fonti",
-          "via": "cup_code"
-        },
-        "to": {
-          "entity": "Comune",
-          "bridge": "anac_cup",
-          "on": "cup",
-          "semantic_type": "municipality_code"
-        }
-      },
-      {
-        "from": {
-          "entity": "Progetto",
-          "dataset": "opencup_localizzazione",
-          "via": "cup_code"
-        },
-        "to": {
-          "entity": "Comune",
-          "bridge": "anac_cup",
-          "on": "cup",
-          "semantic_type": "municipality_code"
-        }
-      },
-      {
-        "from": {
-          "entity": "Progetto",
-          "dataset": "opencup_progetti",
-          "via": "cup_code"
-        },
-        "to": {
-          "entity": "Comune",
-          "bridge": "anac_cup",
-          "on": "cup",
-          "semantic_type": "municipality_code"
-        }
-      },
-      {
-        "from": {
-          "entity": "Progetto",
-          "dataset": "silos_infrastrutture",
-          "via": "cup_code"
-        },
-        "to": {
-          "entity": "Comune",
-          "bridge": "anac_cup",
-          "on": "cup",
-          "semantic_type": "municipality_code"
-        }
-      }
-    ]
-  }
+  "checks": [],
+  "codelists": []
 }
