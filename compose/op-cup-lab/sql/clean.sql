@@ -1,8 +1,26 @@
 -- clean.sql — Compose op-cup-lab: 1 riga per CUP con tutti gli attributi
--- Dataset del repo: {support.name.clean} / {support.name.mart} (path locali)
--- Dataset esterni: {support.name.path} (risolto da support type: external)
+-- Input: support.progetti.clean (OpenCUP anagrafe), support clean/mart locali
+-- e support external (PNRR, ANAC, OpenCoesione). Nessun raw proprio.
 
 WITH
+progetti AS (
+    SELECT
+        cup,
+        anno_decisione,
+        stato_progetto,
+        costo_progetto,
+        ROUND(costo_progetto / 1e9, 3) AS costo_mld,
+        finanziamento_progetto,
+        soggetto_titolare,
+        settore_intervento,
+        descrizione_intervento,
+        CASE WHEN stato_progetto IN ('CHIUSO', 'ANNULLATO', 'REVOCATO')
+             THEN true ELSE false END AS flag_chiuso,
+        CASE WHEN cup_master IS NOT NULL AND TRIM(cup_master) != ''
+             THEN true ELSE false END AS flag_sub_progetto
+    FROM read_parquet('{support.progetti.clean}')
+),
+
 loc AS (
     SELECT cup, regione, provincia, comune, codice_comune
     FROM (
@@ -209,13 +227,30 @@ opencoesione AS (
 ),
 
 silos AS (
-    SELECT cup, denominazione AS silos_denominazione,
-           sistema_infrastrutturale AS silos_sistema,
-           stato_attuazione AS silos_stato, macro_stato AS silos_macro_stato,
-           costi_mln_euro AS silos_costi_mln,
-           disponibilita_mln_euro AS silos_disponibilita_mln,
-           gap_finanziario_mln_euro AS silos_gap_mln
-    FROM read_parquet('{support.silos.mart}')
+    SELECT
+        cup,
+        denominazione AS silos_denominazione,
+        sistema_infrastrutturale AS silos_sistema,
+        stato_attuazione AS silos_stato,
+        CASE
+            WHEN stato_attuazione = 'Lavori conclusi' THEN 'concluso'
+            WHEN stato_attuazione IN ('Lavori in corso', 'Opere con esecutore individuato',
+                'Gara aggiudicata', 'Gara non aggiudicata',
+                'Opere con bando di gara per la realizzazione pubblicato') THEN 'in corso'
+            WHEN stato_attuazione IN ('Progettazione preliminare', 'Progettazione definitiva',
+                'Progettazione esecutiva', 'Studio di fattibilità') THEN 'progettazione'
+            WHEN stato_attuazione IN ('Contratto rescisso', 'Lavori sospesi',
+                'Procedimento interrotto') THEN 'bloccato'
+            ELSE 'non indicato'
+        END AS silos_macro_stato,
+        costi_mln_euro AS silos_costi_mln,
+        disponibilita_mln_euro AS silos_disponibilita_mln,
+        CASE
+            WHEN costi_mln_euro IS NOT NULL AND disponibilita_mln_euro IS NOT NULL
+            THEN costi_mln_euro - disponibilita_mln_euro
+            ELSE NULL
+        END AS silos_gap_mln
+    FROM read_parquet('{support.silos.clean}')
     WHERE cup IS NOT NULL AND TRIM(cup) != ''
     QUALIFY ROW_NUMBER() OVER (PARTITION BY cup ORDER BY costi_mln_euro DESC NULLS LAST) = 1
 )
@@ -284,7 +319,7 @@ SELECT
     (CASE WHEN COALESCE(a.anac_n_cig, 0) > 0 THEN 1 ELSE 0 END +
      CASE WHEN pnrr.pnrr_fin_pnrr > 0 THEN 1 ELSE 0 END +
      CASE WHEN oc.coe_n_progetti > 0 THEN 1 ELSE 0 END) AS n_fonti_lab
-FROM raw_input p
+FROM progetti p
 LEFT JOIN loc l ON p.cup = l.cup
 LEFT JOIN fonti f ON p.cup = f.cup
 LEFT JOIN pnrr ON p.cup = pnrr.cup

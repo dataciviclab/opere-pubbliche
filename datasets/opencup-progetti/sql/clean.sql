@@ -4,7 +4,7 @@
 
 SELECT
     CUP AS cup,
-    ANNO_DECISIONE AS anno_decisione,
+    TRY_CAST(ANNO_DECISIONE AS INTEGER) AS anno_decisione,
     STATO_PROGETTO AS stato_progetto,
     TRY_CAST(REPLACE(COSTO_PROGETTO, ',', '.') AS DOUBLE) AS costo_progetto,
     TRY_CAST(REPLACE(FINANZIAMENTO_PROGETTO, ',', '.') AS DOUBLE) AS finanziamento_progetto,

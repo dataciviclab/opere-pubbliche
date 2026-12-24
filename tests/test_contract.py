@@ -73,8 +73,10 @@ def test_each_dataset_declares_minimum_contract(dataset_configs: list[Path]) -> 
         assert dataset["dataset"].get("name"), f"{rel}: manca dataset.name"
         assert isinstance(dataset["dataset"].get("years"), list), f"{rel}: years deve essere una lista"
         assert dataset["dataset"]["years"], f"{rel}: years non deve essere vuota"
-        assert "raw" in dataset and dataset["raw"].get("sources"), f"{rel}: manca raw.sources"
-        assert dataset["raw"]["sources"][0].get("primary") is True, f"{rel}: la prima source deve essere primary"
+        raw = dataset.get("raw") or {}
+        if raw.get("enabled") is not False:
+            assert raw.get("sources"), f"{rel}: manca raw.sources (o raw.enabled: false)"
+            assert raw["sources"][0].get("primary") is True, f"{rel}: la prima source deve essere primary"
         assert dataset["clean"]["sql"], f"{rel}: manca clean.sql"
         assert dataset["clean"].get("required_columns"), f"{rel}: manca clean.required_columns"
         assert dataset["clean"]["validate"].get("not_null"), f"{rel}: manca clean.validate.not_null"
@@ -153,6 +155,7 @@ def test_required_tables_and_rules_match_declared_marts(dataset_configs: list[Pa
         rules = set(dataset["mart"]["validate"]["table_rules"].keys())
         assert required <= names, f"{rel}: mart.required_tables non riferisce tabelle dichiarate"
         assert rules <= names, f"{rel}: mart.validate.table_rules non riferisce tabelle dichiarate"
+        assert names <= rules, f"{rel}: mart senza regola in table_rules: {sorted(names - rules)}"
 
 
 @pytest.mark.contract

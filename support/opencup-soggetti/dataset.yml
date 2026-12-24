@@ -31,9 +31,12 @@ clean:
     delim: ";"
     encoding: utf-8
     header: true
-  required_columns: [soggetto_titolare, piva_codfiscale_sog_titolare]
+  required_columns: [soggetto_titolare, piva_codfiscale_sog_titolare, indirizzo_sog_titolare, comune_soggetto_titolare, codice_comune_sogg_titolare, codice_categoria_soggetto, categoria_soggetto, codice_area_soggetto, area_soggetto, soggetto_richiedente]
   validate:
     not_null: [soggetto_titolare]
+    # Nessuna chiave naturale: il clean deduplica le righe identiche e la PK
+    # copre tutte le colonne (unicità riga completa, vedi notes.md).
+    primary_key: [soggetto_titolare, piva_codfiscale_sog_titolare, indirizzo_sog_titolare, comune_soggetto_titolare, codice_comune_sogg_titolare, codice_categoria_soggetto, categoria_soggetto, codice_area_soggetto, area_soggetto, soggetto_richiedente]
     min_rows: 1000
 
 mart:
@@ -44,7 +47,10 @@ mart:
   validate:
     table_rules:
       mart_soggetti:
-        not_null: [soggetto_titolare]
+        required_columns: [categoria_soggetto, area_soggetto, n_soggetti_titolari, n_piva_distinte, n_richiedenti]
+        primary_key: [categoria_soggetto, area_soggetto]
+        not_null: [categoria_soggetto, area_soggetto]
+        min_rows: 20
 
 validation:
   fail_on_error: true

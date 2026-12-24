@@ -74,9 +74,13 @@ tests/                      ← contract + smoke test
 
 | Layer | File | Righe | Uso |
 |---|---|---|---|
-| **Clean CUP** | `out/data/clean/op_cup_lab/2026/` | 11.942.784 | 1 riga/CUP con 57 attributi |
-| **Mart territorio** | `out/data/mart/op_cup_lab/2026/mart_territorio.parquet` | 5.840 | regione × settore × anno |
+| **Clean CUP** | `out/data/clean/op_cup_lab/2026/` | 12.165.720 | 1 riga/CUP con attributi anagrafici e Lab |
+| **Mart territorio** | `out/data/mart/op_cup_lab/2026/mart_territorio.parquet` | 5.842 | regione × settore × anno con copertura Lab |
 | **Mart fonti** | `out/data/mart/op_cup_lab/2026/mart_fonti.parquet` | 33 | copertura fonti per settore × area |
+| **Mart costi** | `out/data/mart/op_cup_lab/2026/mart_costi.parquet` | 230 | base/consuntivo ANAC appaiati per regione × settore |
+| **Mart serie/stato** | `out/data/mart/op_cup_lab/2026/mart_serie_anno.parquet`, `mart_stato.parquet` | 65 / 169 | KPI annuali e stato progetto con copertura Lab |
+| **Mart anagrafe** | `out/data/mart/opencup_progetti/2026/mart_territorio.parquet`, `mart_settori.parquet`, `mart_stato.parquet`, `mart_serie_anno.parquet` | 7.429 / 510 / 169 / 65 | aggregati leggeri OpenCUP-only |
+| **Lookup support** | `out/data/mart/opencup_localizzazione/...`, `opencup_fonti/...`, `opencup_soggetti/...` | 8.774 / 9 / 35 | lookup aggregati leggeri (niente copie pass-through) |
 
 ## Fonti dei dati
 
@@ -103,7 +107,8 @@ Il 74,5% dei CUP non ha fonte Lab — sono progetti locali piccoli, pre-2016, o 
 - I numeri dipendono dalle fonti ufficiali: OpenCUP si aggiorna mensilmente.
 - Una parte dei CUP è "ombrello" o placeholder: il flag `flag_ombrello` marca i CUP con ≥50 CIG o >30% gare piccole.
 - I dati ANAC/PNRR/COESIONE vengono letti dai clean delle rispettive repo (non duplicati).
-- Il compose `op-cup-lab` è la single source of truth per tutte le analisi.
+- Il compose `op-cup-lab` è la single source of truth per tutte le analisi e
+  legge l’anagrafe OpenCUP come support (nessun raw proprio).
 
 ## Partecipa
 

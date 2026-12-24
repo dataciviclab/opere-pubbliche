@@ -11,6 +11,11 @@ on:
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch:
+    inputs:
+      datasets:
+        description: "Uno o più slug separati da virgola (o path del dataset.yml). Vuoto = tutti. Vedi ADR-002."
+        required: false
+        default: ""
 
 concurrency:
   group: opi-pipeline-${{ github.event.pull_request.number || github.ref || 'schedule' }}
@@ -22,9 +27,14 @@ jobs:
     uses: dataciviclab/.github/.github/workflows/pipeline-reusable.yml@main
     with:
       repo-slug: "opere_pubbliche"
-      run-command: "make run"
+      run-command: "make run-all"
+      detect-paths: "datasets support compose"
+      run-batch-command: "make run-batch"
+      datasets: ${{ inputs.datasets }}
       verify-command: "make test"
-      extra-env: "TOOLKIT_ALLOW_SCRIPT_SOURCE=1\nBLOCKED_SOURCE_PROXY=${{ vars.BLOCKED_SOURCE_PROXY }}"
+      extra-env: |
+        TOOLKIT_ALLOW_SCRIPT_SOURCE=1
+        BLOCKED_SOURCE_PROXY=${{ vars.BLOCKED_SOURCE_PROXY }}
     secrets:
       GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
       GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}

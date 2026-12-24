@@ -23,6 +23,8 @@ raw:
   sources:
     - name: "silos_download"
       type: "script"
+      purpose: other
+      reason: "Scarica il report SILOS della Camera da dati.camera.it con proxy VM (l'IP di GitHub Actions e' bloccato)"
       args:
         command: "bash scripts/download_silos.sh"
         filename: "PISRapportoCSV2024.zip"
@@ -38,9 +40,10 @@ clean:
     encoding: utf-8
     header: true
     sample_size: -1
-  required_columns: [sistema_infrastrutturale, denominazione]
+  required_columns: [anno, link_scheda, progressivo, livello, flag_commissariato_pnrr, sistema_infrastrutturale, cup, denominazione, soggetto_competente, luogo_lavori, stato_attuazione, anno_ultimazione_previsto, costi_mln_euro, disponibilita_mln_euro, fabbisogno_mln_euro]
   validate:
-    not_null: [denominazione]
+    not_null: [denominazione, anno, progressivo]
+    primary_key: [anno, progressivo]
     min_rows: 1000
 
 mart:
@@ -51,7 +54,9 @@ mart:
   validate:
     table_rules:
       mart_silos:
-        not_null: [denominazione]
+        required_columns: [anno, sistema_infrastrutturale, denominazione, soggetto_competente, luogo_lavori, stato_attuazione, anno_ultimazione_previsto, costi_mln_euro, disponibilita_mln_euro, fabbisogno_mln_euro, cup, link_scheda, progressivo, livello, flag_commissariato_pnrr, gap_finanziario_mln_euro, pct_copertura, macro_stato]
+        primary_key: [anno, progressivo]
+        not_null: [anno, progressivo, denominazione]
         min_rows: 1000
 
 validation:

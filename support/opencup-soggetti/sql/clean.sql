@@ -1,4 +1,4 @@
-SELECT
+SELECT DISTINCT
     SOGGETTO_TITOLARE AS soggetto_titolare,
     PIVA_CODFISCALE_SOG_TITOLARE AS piva_codfiscale_sog_titolare,
     INDIRIZZO_SOG_TITOLARE AS indirizzo_sog_titolare,
