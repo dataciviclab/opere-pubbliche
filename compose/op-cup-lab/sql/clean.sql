@@ -22,13 +22,13 @@ progetti AS (
 ),
 
 loc AS (
-    SELECT cup, regione, provincia, comune, codice_comune
+    SELECT cup, stato, regione, provincia, comune, codice_comune
     FROM (
         SELECT *,
             ROW_NUMBER() OVER (
                 PARTITION BY cup ORDER BY
                 CASE WHEN stato = 'ITALIA' THEN 0 ELSE 1 END,
-                comune
+                comune, regione, provincia, codice_comune
             ) AS rn
         FROM read_parquet('{support.localizzazione.clean}')
     ) WHERE rn = 1
@@ -308,11 +308,16 @@ SELECT
     COALESCE(oc.coe_finanz_tot_pubblico, 0) AS coe_finanz_tot_pubblico,
     s.silos_denominazione, s.silos_sistema, s.silos_stato, s.silos_macro_stato,
     s.silos_costi_mln, s.silos_disponibilita_mln, s.silos_gap_mln,
+    -- Ripartizioni ISTAT; stessa espressione in opencup-progetti/sql/mart_territorio.sql (test_classificazione_territoriale).
     CASE
-        WHEN l.regione IN ('LOMBARDIA','PIEMONTE','VENETO','EMILIA-ROMAGNA','TOSCANA','LIGURIA',
-                           'FRIULI VENEZIA GIULIA','TRENTINO-ALTO ADIGE','VALLE D''AOSTA') THEN 'NORD'
-        WHEN l.regione IN ('LAZIO','MARCHE','UMBRIA','ABRUZZO','MOLISE') THEN 'CENTRO'
-        ELSE 'SUD+ISOLE'
+        WHEN l.stato <> 'ITALIA' THEN 'ESTERO'
+        WHEN l.regione IN ('PIEMONTE', 'VALLE D''AOSTA', 'LIGURIA', 'LOMBARDIA') THEN 'NORD-OVEST'
+        WHEN l.regione IN ('TRENTINO-ALTO ADIGE', 'VENETO', 'FRIULI-VENEZIA GIULIA', 'EMILIA-ROMAGNA') THEN 'NORD-EST'
+        WHEN l.regione IN ('TOSCANA', 'UMBRIA', 'MARCHE', 'LAZIO') THEN 'CENTRO'
+        WHEN l.regione IN ('ABRUZZO', 'MOLISE', 'CAMPANIA', 'PUGLIA', 'BASILICATA', 'CALABRIA') THEN 'SUD'
+        WHEN l.regione IN ('SICILIA', 'SARDEGNA') THEN 'ISOLE'
+        WHEN l.stato = 'ITALIA' AND l.regione = 'TUTTE' THEN 'NAZIONALE'
+        ELSE 'NON CLASSIFICATA'
     END AS area,
     CASE WHEN COALESCE(a.anac_n_cig, 0) > 0 OR pnrr.pnrr_fin_pnrr > 0 OR oc.coe_n_progetti > 0
          THEN true ELSE false END AS con_almeno_una_fonte_lab,

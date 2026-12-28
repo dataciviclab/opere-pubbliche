@@ -104,7 +104,8 @@ run-batch:
 run/% run-%:
 	@cfg="$(call config_for,$*)"; \
 	test -n "$$cfg" || { echo "❌ Dataset '$*' non trovato"; exit 1; }; \
-	$(TOOLKIT) run --config "$$cfg" --step $(STEP)
+	mkdir -p .tmp; printf '%s\n' "$$cfg" > ".tmp/run-$*.txt"; \
+	$(TOOLKIT) run --batch ".tmp/run-$*.txt" --step $(STEP)
 
 status/% status-%:
 	@cfg="$(call config_for,$*)"; \

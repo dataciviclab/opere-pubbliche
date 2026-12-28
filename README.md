@@ -74,13 +74,13 @@ tests/                      ← contract + smoke test
 
 | Layer | File | Righe | Uso |
 |---|---|---|---|
-| **Clean CUP** | `out/data/clean/op_cup_lab/2026/` | 12.165.720 | 1 riga/CUP con attributi anagrafici e Lab |
-| **Mart territorio** | `out/data/mart/op_cup_lab/2026/mart_territorio.parquet` | 5.842 | regione × settore × anno con copertura Lab |
-| **Mart fonti** | `out/data/mart/op_cup_lab/2026/mart_fonti.parquet` | 33 | copertura fonti per settore × area |
-| **Mart costi** | `out/data/mart/op_cup_lab/2026/mart_costi.parquet` | 230 | base/consuntivo ANAC appaiati per regione × settore |
+| **Clean CUP** | `out/data/clean/op_cup_lab/2026/` | 12.245.183 | 1 riga/CUP con attributi anagrafici e Lab |
+| **Mart territorio** | `out/data/mart/op_cup_lab/2026/mart_territorio.parquet` | 5.947 | regione × settore × anno con copertura Lab |
+| **Mart fonti** | `out/data/mart/op_cup_lab/2026/mart_fonti.parquet` | 77 | copertura fonti per settore × area |
+| **Mart costi** | `out/data/mart/op_cup_lab/2026/mart_costi.parquet` | 236 | base/consuntivo ANAC appaiati per regione × settore |
 | **Mart serie/stato** | `out/data/mart/op_cup_lab/2026/mart_serie_anno.parquet`, `mart_stato.parquet` | 65 / 169 | KPI annuali e stato progetto con copertura Lab |
-| **Mart anagrafe** | `out/data/mart/opencup_progetti/2026/mart_territorio.parquet`, `mart_settori.parquet`, `mart_stato.parquet`, `mart_serie_anno.parquet` | 7.429 / 510 / 169 / 65 | aggregati leggeri OpenCUP-only |
-| **Lookup support** | `out/data/mart/opencup_localizzazione/...`, `opencup_fonti/...`, `opencup_soggetti/...` | 8.774 / 9 / 35 | lookup aggregati leggeri (niente copie pass-through) |
+| **Mart anagrafe** | `out/data/mart/opencup_progetti/2026/mart_territorio.parquet`, `mart_settori.parquet`, `mart_stato.parquet`, `mart_serie_anno.parquet` | 7.613 / 510 / 169 / 65 | aggregati leggeri OpenCUP-only |
+| **Lookup support** | `out/data/mart/opencup_localizzazione/...`, `opencup_fonti/...`, `opencup_soggetti/...` | 8.779 / 8 / 35 | lookup aggregati leggeri (niente copie pass-through) |
 
 ## Fonti dei dati
 

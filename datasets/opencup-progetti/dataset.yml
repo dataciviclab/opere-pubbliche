@@ -59,7 +59,8 @@ mart:
     table_rules:
       mart_territorio:
         required_columns: [anno_decisione, regione, area, settore_intervento, n_cup, costo_mld, finanziamento_mld, n_chiusi, n_sub_progetti]
-        primary_key: [anno_decisione, regione, settore_intervento]
+        # regione 'TUTTE' vale sia per NAZIONALE sia per ESTERO: l'area fa parte della chiave
+        primary_key: [anno_decisione, regione, area, settore_intervento]
         not_null: [anno_decisione, regione, area, settore_intervento]
         min_rows: 1000
       mart_settori:
