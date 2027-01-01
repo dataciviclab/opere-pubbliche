@@ -53,4 +53,10 @@ def test_smoke() -> None:
     assert r[0] >= 1_500_000, f"copertura Lab >= 1.5M (reale: {r[0]:,})"
     assert r[1] >= 1_000, f"SILOS >= 1k CUP (reale: {r[1]:,})"
 
+    # Una regione nuova o scritta diversamente alla fonte si vede qui
+    nuove = con.execute(f"""
+        SELECT DISTINCT regione FROM read_parquet('{CLEAN}') WHERE area = 'NON CLASSIFICATA'
+    """).fetchall()
+    assert not nuove, f"regioni non riconosciute: {nuove}"
+
     con.close()

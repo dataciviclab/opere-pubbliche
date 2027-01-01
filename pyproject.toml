@@ -29,6 +29,7 @@ dashboard = [
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",
+    "pyyaml>=6.0",
     "ruff>=0.5",
 ]
 
@@ -44,3 +45,10 @@ packages = []
 
 [tool.toolkit.extends]
 source_id = "opere-pubbliche"
+
+[tool.pytest.ini_options]
+markers = [
+    "smoke: test che richiede output locali/GCS (non eseguito in CI PR)",
+    "contract: contratto pubblico del repository",
+    "regression: regressione su dati, SQL o contratti gia' verificati",
+]

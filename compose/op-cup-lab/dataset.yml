@@ -12,14 +12,7 @@ dataset:
     mode: snapshot
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "mart_progetti"
-      type: local_file
-      args:
-        path: "../../out/data/mart/opencup_progetti/2026/mart_progetti.parquet"
-        filename: "mart_progetti.parquet"
-      primary: true
+  enabled: false
 
 support:
   - type: dataset
@@ -29,6 +22,10 @@ support:
   - type: dataset
     name: fonti
     config: ../../support/opencup-fonti/dataset.yml
+    years: [2026]
+  - type: dataset
+    name: progetti
+    config: ../../datasets/opencup-progetti/dataset.yml
     years: [2026]
   - type: dataset
     name: silos
@@ -82,6 +79,8 @@ clean:
   validate:
     not_null:
       - "cup"
+    primary_key:
+      - "cup"
     min_rows: 10000000
 
 mart:
@@ -92,17 +91,42 @@ mart:
       sql: "sql/mart_fonti.sql"
     - name: "mart_costi"
       sql: "sql/mart_costi.sql"
+    - name: "mart_serie_anno"
+      sql: "sql/mart_serie_anno.sql"
+    - name: "mart_stato"
+      sql: "sql/mart_stato.sql"
   required_tables:
     - mart_territorio
     - mart_fonti
     - mart_costi
+    - mart_serie_anno
+    - mart_stato
   validate:
     table_rules:
       mart_territorio:
+        required_columns: [regione, area, settore_intervento, anno_decisione, n_cup, costo_mld, finanziamento_mld, n_con_fonte_lab, n_con_anac, n_con_pnrr, n_con_coesione]
+        primary_key: [regione, area, settore_intervento, anno_decisione]
+        not_null: [regione, area, settore_intervento, anno_decisione]
         min_rows: 100
       mart_fonti:
+        required_columns: [settore_intervento, area, n_cup, costo_mld, pct_statale, pct_ue, pct_anac, pct_pnrr, pct_con_fonte_lab]
+        primary_key: [settore_intervento, area]
+        not_null: [settore_intervento, area]
         min_rows: 10
       mart_costi:
+        required_columns: [regione, area, settore_intervento, n_cup_con_base, importo_base_mld, n_cup_con_scostamento, n_cup_parziali, scostamento_mld, scostamento_pct_mediano]
+        primary_key: [regione, area, settore_intervento]
+        not_null: [regione, area, settore_intervento]
+        min_rows: 10
+      mart_serie_anno:
+        required_columns: [anno_decisione, n_cup, costo_mld, finanziamento_mld, n_con_fonte_lab, pct_con_fonte_lab, n_con_anac, n_con_pnrr, n_con_coesione, n_ombrello]
+        primary_key: [anno_decisione]
+        not_null: [anno_decisione]
+        min_rows: 10
+      mart_stato:
+        required_columns: [anno_decisione, stato_progetto, n_cup, costo_mld, finanziamento_mld, n_con_fonte_lab, n_con_anac, n_con_pnrr, n_con_coesione]
+        primary_key: [anno_decisione, stato_progetto]
+        not_null: [anno_decisione, stato_progetto]
         min_rows: 10
 
 duckdb:

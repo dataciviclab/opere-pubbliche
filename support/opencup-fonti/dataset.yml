@@ -31,9 +31,10 @@ clean:
     delim: ";"
     encoding: utf-8
     header: true
-  required_columns: [cup, copertura_finanziaria]
+  required_columns: [cup, codice_copertura, copertura_finanziaria]
   validate:
-    not_null: [cup]
+    not_null: [cup, codice_copertura]
+    primary_key: [cup, codice_copertura]
     min_rows: 10000000
 
 mart:
@@ -44,7 +45,10 @@ mart:
   validate:
     table_rules:
       mart_fonti:
-        not_null: [cup]
+        required_columns: [copertura_finanziaria, codice_copertura, n_cup, n_righe]
+        primary_key: [copertura_finanziaria, codice_copertura]
+        not_null: [copertura_finanziaria, codice_copertura]
+        min_rows: 5
 
 validation:
   fail_on_error: true

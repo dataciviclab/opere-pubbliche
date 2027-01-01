@@ -1,16 +1,34 @@
 -- clean.sql — Compose op-cup-lab: 1 riga per CUP con tutti gli attributi
--- Dataset del repo: {support.name.clean} / {support.name.mart} (path locali)
--- Dataset esterni: {support.name.path} (risolto da support type: external)
+-- Input: support.progetti.clean (OpenCUP anagrafe), support clean/mart locali
+-- e support external (PNRR, ANAC, OpenCoesione). Nessun raw proprio.
 
 WITH
+progetti AS (
+    SELECT
+        cup,
+        anno_decisione,
+        stato_progetto,
+        costo_progetto,
+        ROUND(costo_progetto / 1e9, 3) AS costo_mld,
+        finanziamento_progetto,
+        soggetto_titolare,
+        settore_intervento,
+        descrizione_intervento,
+        CASE WHEN stato_progetto IN ('CHIUSO', 'ANNULLATO', 'REVOCATO')
+             THEN true ELSE false END AS flag_chiuso,
+        CASE WHEN cup_master IS NOT NULL AND TRIM(cup_master) != ''
+             THEN true ELSE false END AS flag_sub_progetto
+    FROM read_parquet('{support.progetti.clean}')
+),
+
 loc AS (
-    SELECT cup, regione, provincia, comune, codice_comune
+    SELECT cup, stato, regione, provincia, comune, codice_comune
     FROM (
         SELECT *,
             ROW_NUMBER() OVER (
                 PARTITION BY cup ORDER BY
                 CASE WHEN stato = 'ITALIA' THEN 0 ELSE 1 END,
-                comune
+                comune, regione, provincia, codice_comune
             ) AS rn
         FROM read_parquet('{support.localizzazione.clean}')
     ) WHERE rn = 1
@@ -209,13 +227,30 @@ opencoesione AS (
 ),
 
 silos AS (
-    SELECT cup, denominazione AS silos_denominazione,
-           sistema_infrastrutturale AS silos_sistema,
-           stato_attuazione AS silos_stato, macro_stato AS silos_macro_stato,
-           costi_mln_euro AS silos_costi_mln,
-           disponibilita_mln_euro AS silos_disponibilita_mln,
-           gap_finanziario_mln_euro AS silos_gap_mln
-    FROM read_parquet('{support.silos.mart}')
+    SELECT
+        cup,
+        denominazione AS silos_denominazione,
+        sistema_infrastrutturale AS silos_sistema,
+        stato_attuazione AS silos_stato,
+        CASE
+            WHEN stato_attuazione = 'Lavori conclusi' THEN 'concluso'
+            WHEN stato_attuazione IN ('Lavori in corso', 'Opere con esecutore individuato',
+                'Gara aggiudicata', 'Gara non aggiudicata',
+                'Opere con bando di gara per la realizzazione pubblicato') THEN 'in corso'
+            WHEN stato_attuazione IN ('Progettazione preliminare', 'Progettazione definitiva',
+                'Progettazione esecutiva', 'Studio di fattibilità') THEN 'progettazione'
+            WHEN stato_attuazione IN ('Contratto rescisso', 'Lavori sospesi',
+                'Procedimento interrotto') THEN 'bloccato'
+            ELSE 'non indicato'
+        END AS silos_macro_stato,
+        costi_mln_euro AS silos_costi_mln,
+        disponibilita_mln_euro AS silos_disponibilita_mln,
+        CASE
+            WHEN costi_mln_euro IS NOT NULL AND disponibilita_mln_euro IS NOT NULL
+            THEN costi_mln_euro - disponibilita_mln_euro
+            ELSE NULL
+        END AS silos_gap_mln
+    FROM read_parquet('{support.silos.clean}')
     WHERE cup IS NOT NULL AND TRIM(cup) != ''
     QUALIFY ROW_NUMBER() OVER (PARTITION BY cup ORDER BY costi_mln_euro DESC NULLS LAST) = 1
 )
@@ -273,18 +308,23 @@ SELECT
     COALESCE(oc.coe_finanz_tot_pubblico, 0) AS coe_finanz_tot_pubblico,
     s.silos_denominazione, s.silos_sistema, s.silos_stato, s.silos_macro_stato,
     s.silos_costi_mln, s.silos_disponibilita_mln, s.silos_gap_mln,
+    -- Ripartizioni ISTAT; stessa espressione in opencup-progetti/sql/mart_territorio.sql (test_classificazione_territoriale).
     CASE
-        WHEN l.regione IN ('LOMBARDIA','PIEMONTE','VENETO','EMILIA-ROMAGNA','TOSCANA','LIGURIA',
-                           'FRIULI VENEZIA GIULIA','TRENTINO-ALTO ADIGE','VALLE D''AOSTA') THEN 'NORD'
-        WHEN l.regione IN ('LAZIO','MARCHE','UMBRIA','ABRUZZO','MOLISE') THEN 'CENTRO'
-        ELSE 'SUD+ISOLE'
+        WHEN l.stato <> 'ITALIA' THEN 'ESTERO'
+        WHEN l.regione IN ('PIEMONTE', 'VALLE D''AOSTA', 'LIGURIA', 'LOMBARDIA') THEN 'NORD-OVEST'
+        WHEN l.regione IN ('TRENTINO-ALTO ADIGE', 'VENETO', 'FRIULI-VENEZIA GIULIA', 'EMILIA-ROMAGNA') THEN 'NORD-EST'
+        WHEN l.regione IN ('TOSCANA', 'UMBRIA', 'MARCHE', 'LAZIO') THEN 'CENTRO'
+        WHEN l.regione IN ('ABRUZZO', 'MOLISE', 'CAMPANIA', 'PUGLIA', 'BASILICATA', 'CALABRIA') THEN 'SUD'
+        WHEN l.regione IN ('SICILIA', 'SARDEGNA') THEN 'ISOLE'
+        WHEN l.stato = 'ITALIA' AND l.regione = 'TUTTE' THEN 'NAZIONALE'
+        ELSE 'NON CLASSIFICATA'
     END AS area,
     CASE WHEN COALESCE(a.anac_n_cig, 0) > 0 OR pnrr.pnrr_fin_pnrr > 0 OR oc.coe_n_progetti > 0
          THEN true ELSE false END AS con_almeno_una_fonte_lab,
     (CASE WHEN COALESCE(a.anac_n_cig, 0) > 0 THEN 1 ELSE 0 END +
      CASE WHEN pnrr.pnrr_fin_pnrr > 0 THEN 1 ELSE 0 END +
      CASE WHEN oc.coe_n_progetti > 0 THEN 1 ELSE 0 END) AS n_fonti_lab
-FROM raw_input p
+FROM progetti p
 LEFT JOIN loc l ON p.cup = l.cup
 LEFT JOIN fonti f ON p.cup = f.cup
 LEFT JOIN pnrr ON p.cup = pnrr.cup

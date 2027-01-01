@@ -31,9 +31,10 @@ clean:
     delim: ";"
     encoding: utf-8
     header: true
-  required_columns: [cup, regione, provincia, comune, codice_comune]
+  required_columns: [cup, codice_stato, stato, codice_regione, regione, codice_provincia, sigla_provincia, provincia, codice_comune, comune]
   validate:
-    not_null: [cup]
+    not_null: [cup, regione, provincia, comune, codice_comune]
+    primary_key: [cup, codice_stato, codice_regione, codice_provincia, codice_comune]
     min_rows: 10000000
 
 mart:
@@ -44,7 +45,10 @@ mart:
   validate:
     table_rules:
       mart_localizzazione:
-        not_null: [cup]
+        required_columns: [regione, provincia, comune, codice_comune, n_cup, n_localizzazioni]
+        primary_key: [regione, provincia, comune, codice_comune]
+        not_null: [regione, provincia, comune, codice_comune]
+        min_rows: 1000
 
 validation:
   fail_on_error: true

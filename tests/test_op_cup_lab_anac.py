@@ -44,19 +44,22 @@ def _vuoto(colonne: str, path: Path, con: duckdb.DuckDBPyConnection) -> str:
 def test_anac_n_cig_conta_anche_i_cig_senza_aggiudicazione(tmp_path: Path) -> None:
     con = duckdb.connect()
 
-    # Anagrafe CUP (OpenCUP): solo CUP reali. Il sentinella vive nel mapping ANAC.
-    con.execute(
+    # Anagrafe CUP (OpenCUP): clean del support progetti. Il sentinella vive
+    # nel mapping ANAC; costo_mld e flag sono derivati dal compose.
+    progetti = _parquet(
+        con,
+        tmp_path / "progetti.parquet",
         """
-        CREATE TABLE raw_input AS SELECT * FROM (VALUES
-            ('CUP_REAL',          2020, 'ATTIVO', 1.0, 0.001, 1.0, 'SA', 'LAVORI', 'd', FALSE, FALSE),
-            ('CUP_SENTINEL_CIG',  2020, 'ATTIVO', 1.0, 0.001, 1.0, 'SA', 'LAVORI', 'd', FALSE, FALSE),
-            ('CUP_MULTI_AA',      2020, 'ATTIVO', 1.0, 0.001, 1.0, 'SA', 'LAVORI', 'd', FALSE, FALSE),
-            ('CUP_MULTI_ZZ',      2020, 'ATTIVO', 1.0, 0.001, 1.0, 'SA', 'LAVORI', 'd', FALSE, FALSE),
-            ('CUP_SOSPETTO',      2020, 'ATTIVO', 1.0, 0.001, 1.0, 'SA', 'LAVORI', 'd', FALSE, FALSE)
-        ) AS t(cup, anno_decisione, stato_progetto, costo_progetto, costo_mld,
+        SELECT * FROM (VALUES
+            ('CUP_REAL',          2020, 'ATTIVO', 1.0, 1.0, 'SA', 'LAVORI', 'd', CAST(NULL AS VARCHAR)),
+            ('CUP_SENTINEL_CIG',  2020, 'ATTIVO', 1.0, 1.0, 'SA', 'LAVORI', 'd', CAST(NULL AS VARCHAR)),
+            ('CUP_MULTI_AA',      2020, 'ATTIVO', 1.0, 1.0, 'SA', 'LAVORI', 'd', CAST(NULL AS VARCHAR)),
+            ('CUP_MULTI_ZZ',      2020, 'ATTIVO', 1.0, 1.0, 'SA', 'LAVORI', 'd', CAST(NULL AS VARCHAR)),
+            ('CUP_SOSPETTO',      2020, 'ATTIVO', 1.0, 1.0, 'SA', 'LAVORI', 'd', CAST(NULL AS VARCHAR))
+        ) AS t(cup, anno_decisione, stato_progetto, costo_progetto,
                finanziamento_progetto, soggetto_titolare, settore_intervento,
-               descrizione_intervento, flag_chiuso, flag_sub_progetto)
-        """
+               descrizione_intervento, cup_master)
+        """,
     )
 
     cup = _parquet(
@@ -117,6 +120,7 @@ def test_anac_n_cig_conta_anche_i_cig_senza_aggiudicazione(tmp_path: Path) -> No
     )
 
     path = {
+        "progetti": progetti,
         "anac_cup": cup,
         "anac_aggiudicazioni": agg,
         "anac_stati_avanzamento": sal,

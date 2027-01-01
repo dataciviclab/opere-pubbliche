@@ -26,9 +26,18 @@ Come contribuire a Opere Pubbliche Intelligence.
 ## Struttura dati
 
 - **datasets/** + **support/** → anagrafe OpenCUP (toolkit pipeline)
-- **compose/op-cup-lab/** → mega-join CUP-level (anagrafe + Lab)
+- **compose/op-cup-lab/** → mega-join CUP-level (anagrafe + Lab); `raw.enabled: false`, legge l’anagrafe come support
 - **out/** → output toolkit (fuori git)
-- **tests/** → contract + smoke test
+- **tests/** → contract + smoke test (in CI i test non-smoke)
+
+## Mart leggeri
+
+I mart pass-through pesanti (`mart_progetti`, `mart_opencup`, copie dei support)
+sono stati rimossi. Restano aggregati piccoli:
+- `op_cup_lab`: `mart_territorio`, `mart_fonti`, `mart_costi`, `mart_serie_anno`, `mart_stato`
+- `opencup_progetti`: `mart_territorio`, `mart_settori`, `mart_stato`, `mart_serie_anno`
+- support: `mart_localizzazione`, `mart_fonti`, `mart_soggetti` (lookup aggregati)
+- `silos_infrastrutture`: `mart_silos` (dettaglio leggero, 3,5k righe)
 
 ## Dati esterni
 
